@@ -18,18 +18,12 @@ import java.util.List;
 
 public final class Stonemute extends JavaPlugin implements CommandExecutor, TabCompleter {
 
-    private static Stonemute instance;
     private StonemuteConfig settings;
     private MuteService muteService;
     private LiteBansHook liteBansHook;
 
-    public static Stonemute getInstance() {
-        return instance;
-    }
-
     @Override
     public void onEnable() {
-        instance = this;
 
         if (getServer().getPluginManager().getPlugin("voicechat") == null) {
             getLogger().severe("SimpleVoiceChat (voicechat) nicht gefunden - Stonemute wird deaktiviert.");
@@ -98,14 +92,6 @@ public final class Stonemute extends JavaPlugin implements CommandExecutor, TabC
             muteService.refreshAll();
         }
         getLogger().info("Stonemute-Konfiguration neu geladen.");
-    }
-
-    public StonemuteConfig getSettings() {
-        return settings;
-    }
-
-    public MuteService getMuteService() {
-        return muteService;
     }
 
     @Override
