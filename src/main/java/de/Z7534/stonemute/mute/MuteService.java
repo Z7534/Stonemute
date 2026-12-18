@@ -21,7 +21,7 @@ import java.util.logging.Level;
 public final class MuteService {
 
     private final Stonemute plugin;
-    private StonemuteConfig settings;
+    private volatile StonemuteConfig settings;
 
     private final Map<UUID, Boolean> muted = new ConcurrentHashMap<>();
     private final Map<UUID, Long> lastNotified = new ConcurrentHashMap<>();
@@ -109,7 +109,11 @@ public final class MuteService {
             boolean isMuted = settings.checkAllServerScopes()
                     ? database.isPlayerMuted(uuid, ip, Database.ANY_SERVER_SCOPE)
                     : database.isPlayerMuted(uuid, ip);
-            muted.put(uuid, isMuted);
+            if (Bukkit.getPlayer(uuid) != null) {
+                muted.put(uuid, isMuted);
+            } else {
+                muted.remove(uuid);
+            }
         } catch (Exception e) {
             plugin.getLogger().log(Level.WARNING, "Mute-Abfrage bei LiteBans fehlgeschlagen fuer " + uuid, e);
         }
