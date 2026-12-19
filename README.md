@@ -1,6 +1,6 @@
 # 🔇 Stonemute – LiteBans <-> SimpleVoiceChat Mute-Sync
 
-Willkommen in der offiziellen Dokumentation für **Stonemute** (Version 1.1.1).  
+Willkommen in der offiziellen Dokumentation für **Stonemute** (Version 1.1.2).  
 Stonemute ist ein schlankes, hochperformantes Paper-26.2-Plugin (Java 25), das aktive **LiteBans**-Mutes automatisch auf **SimpleVoiceChat** überträgt.
 
 ---
@@ -80,3 +80,10 @@ Die fertige JAR liegt unter `build/libs/Stonemute-1.0.1.jar`.
 * **Versionierung:** Plugin auf Version `1.1.1` (`+0.0.1` Patch) angehoben.
 * **Offline-Guard & Thread-Safety (`MuteService`):** Verhindert das Wiedereinfügen bereits ausgeloggter Spieler in den `muted`-Cache bei laufenden Async-Queries; `settings` ist nun `volatile`.
 * **`HttpClient`-Cleanup:** `GitHubUpdateChecker` schließt `HttpClient` per `try-with-resources`.
+
+---
+
+## Changelog v1.1.2
+
+* **Versionierung:** Patch-Update auf $(System.Collections.Hashtable.T).
+* **Build-Fix: Die Version in der plugin.yml wurde nicht neu erzeugt, daher zeigte /pl eine alte Version. processResources registriert Version und Beschreibung nun als Task-Inputs.**
