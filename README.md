@@ -11,6 +11,9 @@ Stonemute ist ein schlankes, hochperformantes Paper-26.2-Plugin (Java 25), das a
 3. [Abhängigkeiten & Konfiguration](#2-abhängigkeiten--konfiguration)
 4. [Kompilierung & Entwicklung](#3-kompilierung--entwicklung)
 5. [Changelog v1.0.1](#4-changelog-v101)
+6. [Changelog v1.1.0](#changelog-v110)
+7. [Changelog v1.1.1](#changelog-v111)
+8. [Changelog v1.1.2](#changelog-v112)
 
 ---
 
@@ -85,5 +88,5 @@ Die fertige JAR liegt unter `build/libs/Stonemute-1.0.1.jar`.
 
 ## Changelog v1.1.2
 
-* **Versionierung:** Patch-Update auf $(System.Collections.Hashtable.T).
-* **Build-Fix: Die Version in der plugin.yml wurde nicht neu erzeugt, daher zeigte /pl eine alte Version. processResources registriert Version und Beschreibung nun als Task-Inputs.**
+* **Versionierung:** Patch-Update auf `1.1.2`.
+* **Build-Fix:** Die Version in der `plugin.yml` wurde nicht neu erzeugt, daher zeigte `/pl` eine alte Version. `processResources` registriert Version und Beschreibung nun als Task-Inputs.
