@@ -1,6 +1,6 @@
 # 🔇 Stonemute – LiteBans <-> SimpleVoiceChat Mute-Sync
 
-Willkommen in der offiziellen Dokumentation für **Stonemute** (Version 1.1.2).  
+Willkommen in der offiziellen Dokumentation für **Stonemute** (Version 1.2.0).  
 Stonemute ist ein schlankes, hochperformantes Paper-26.2-Plugin (Java 25), das aktive **LiteBans**-Mutes automatisch auf **SimpleVoiceChat** überträgt.
 
 ---
@@ -14,6 +14,7 @@ Stonemute ist ein schlankes, hochperformantes Paper-26.2-Plugin (Java 25), das a
 6. [Changelog v1.1.0](#changelog-v110)
 7. [Changelog v1.1.1](#changelog-v111)
 8. [Changelog v1.1.2](#changelog-v112)
+9. [Changelog v1.2.0](#changelog-v120)
 
 ---
 
@@ -90,3 +91,13 @@ Die fertige JAR liegt unter `build/libs/Stonemute-1.0.1.jar`.
 
 * **Versionierung:** Patch-Update auf `1.1.2`.
 * **Build-Fix:** Die Version in der `plugin.yml` wurde nicht neu erzeugt, daher zeigte `/pl` eine alte Version. `processResources` registriert Version und Beschreibung nun als Task-Inputs.
+
+---
+
+## Changelog v1.2.0
+
+### 🔔 Live GitHub-Release-Update-Benachrichtigung im Chat
+* **Versionierung:** Plugin auf Version `1.2.0` (`+0.1.0` Minor) angehoben.
+* **Live-Update-Checker (`GitHubUpdateChecker`):**
+  * Prüft im laufenden Betrieb alle 5 Minuten asynchron mit HTTP-`ETag`/`If-None-Match` (`304 Not Modified`) auf neue GitHub Releases.
+  * Informiert alle aktuell online befindlichen Admins (OP oder `stonemute.admin`) sofort im Chat per klickbarer SmallCaps-Nachricht mit einheitlichem `»`-Prefix & Hover-URL (1× pro neuer Version, Join-Hinweis bleibt zusätzlich aktiv).
