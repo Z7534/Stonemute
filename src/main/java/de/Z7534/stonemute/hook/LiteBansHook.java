@@ -5,10 +5,13 @@ import de.Z7534.stonemute.mute.MuteService;
 import litebans.api.Entry;
 import litebans.api.Events;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+
+import java.util.UUID;
 
 /**
  * Reagiert sofort auf neue bzw. aufgehobene LiteBans-Mutes.
- * Mutes von anderen Servern fangen zusaetzlich die periodischen Pruefungen im MuteService auf.
+ * Refresht gezielt nur den betroffenen Spieler (bzw. bei IP-Mutes Spieler mit gleicher IP).
  */
 public final class LiteBansHook {
 
@@ -45,12 +48,37 @@ public final class LiteBansHook {
     }
 
     private void handle(Entry entry) {
-        if (!"mute".equals(entry.getType())) {
+        if (entry == null || !"mute".equals(entry.getType()) || !plugin.isEnabled()) {
             return;
         }
-        // Events koennen auf einem Async-Thread ankommen -> zurueck auf den Main-Thread
-        if (plugin.isEnabled()) {
-            Bukkit.getScheduler().runTask(plugin, muteService::refreshAll);
+        UUID targetUuid = parseUuid(entry.getUuid());
+        String targetIp = entry.getIp();
+        boolean ipMute = entry.isIpban() || targetUuid == null;
+
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!plugin.isEnabled()) {
+                return;
+            }
+            if (targetUuid != null) {
+                Player target = Bukkit.getPlayer(targetUuid);
+                if (target != null) {
+                    muteService.refresh(target);
+                }
+            }
+            if (ipMute && targetIp != null && !targetIp.isBlank()) {
+                muteService.refreshByIp(targetIp.trim(), targetUuid);
+            }
+        });
+    }
+
+    private static UUID parseUuid(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return null;
+        }
+        try {
+            return UUID.fromString(raw.trim());
+        } catch (IllegalArgumentException ignored) {
+            return null;
         }
     }
 }

@@ -11,7 +11,7 @@ settings:
   bypass-permission: "stonemute.bypass"
 
 messages:
-  # MiniMessage-Format
-  muted-actionbar: "<red>ᴅᴜ ʙɪꜱᴛ ɢᴇᴍᴜᴛᴇᴛ ᴜɴᴅ ᴋᴀɴɴꜱᴛ ɪᴍ ᴠᴏɪᴄᴇᴄʜᴀᴛ ɴɪᴄʜᴛ ꜱᴘʀᴇᴄʜᴇɴ."
+  # MiniMessage-Format (Platzhalter: <reason>, <duration>)
+  muted-actionbar: "<dark_gray>» <red>ᴅᴜ ʙɪꜱᴛ ɢᴇᴍᴜᴛᴇᴛ <dark_gray>| <gray>ɢʀᴜɴᴅ: <white><reason> <dark_gray>| <gray>ᴅᴀᴜᴇʀ: <yellow><duration>"
   # Mindestabstand zwischen zwei Hinweisen an denselben Spieler
   notify-cooldown-seconds: 5

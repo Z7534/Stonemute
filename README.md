@@ -1,6 +1,6 @@
 # 🔇 Stonemute – LiteBans <-> SimpleVoiceChat Mute-Sync
 
-Willkommen in der offiziellen Dokumentation für **Stonemute** (Version 1.2.0).  
+Willkommen in der offiziellen Dokumentation für **Stonemute** (Version 1.3.0).  
 Stonemute ist ein schlankes, hochperformantes Paper-26.2-Plugin (Java 25), das aktive **LiteBans**-Mutes automatisch auf **SimpleVoiceChat** überträgt.
 
 ---
@@ -15,6 +15,7 @@ Stonemute ist ein schlankes, hochperformantes Paper-26.2-Plugin (Java 25), das a
 7. [Changelog v1.1.1](#changelog-v111)
 8. [Changelog v1.1.2](#changelog-v112)
 9. [Changelog v1.2.0](#changelog-v120)
+10. [Changelog v1.3.0](#changelog-v130)
 
 ---
 
@@ -101,3 +102,15 @@ Die fertige JAR liegt unter `build/libs/Stonemute-1.0.1.jar`.
 * **Live-Update-Checker (`GitHubUpdateChecker`):**
   * Prüft im laufenden Betrieb alle 5 Minuten asynchron mit HTTP-`ETag`/`If-None-Match` (`304 Not Modified`) auf neue GitHub Releases.
   * Informiert alle aktuell online befindlichen Admins (OP oder `stonemute.admin`) sofort im Chat per klickbarer SmallCaps-Nachricht mit einheitlichem `»`-Prefix & Hover-URL (1× pro neuer Version, Join-Hinweis bleibt zusätzlich aktiv).
+
+---
+
+## Changelog v1.3.0
+
+### ⏱️ Restdauer & Grund im Voice-Mute + Reload- & Performance-Fixes
+* **Versionierung:** Plugin auf Version `1.3.0` (`+0.1.0` Minor) angehoben.
+* **Restdauer & Grund in Voice-Mute-Nachricht (`MuteService`, `StonemuteConfig`, `VoiceChatHook`):**
+  * LiteBans-Abfragen cachen nun einen `MuteInfo`-Record (`reason`, `untilMillis`) statt nur eines `boolean` (inkl. sofortiger Ablaufprüfung im Cache).
+  * Neue MiniMessage-Platzhalter `<reason>` und `<duration>` (schön formatiert auf Deutsch in SmallCaps, z. B. `2ᴛ 4ꜱᴛᴅ 15ᴍɪɴ`, `35ꜱᴇᴋ` oder `ᴘᴇʀᴍᴀɴᴇɴᴛ`) in `messages.muted-actionbar` (sicher via `Placeholder.unparsed`).
+* **Reload-Bug behoben (`VoiceChatHook`, `LuckPermsHook`):** Greifen nun live auf die aktuelle `StonemuteConfig` (`plugin.getSettings()`) zu und nutzen vor-gecachte MiniMessage-`Component`s.
+* **LiteBans N-Query-Storm behoben (`LiteBansHook`):** `entryAdded`/`entryRemoved` aktualisiert gezielt nur den betroffenen Spieler (`entry.getUuid()`) bzw. bei IP-Mutes nur Online-Spieler mit derselben IP statt `refreshAll()`.

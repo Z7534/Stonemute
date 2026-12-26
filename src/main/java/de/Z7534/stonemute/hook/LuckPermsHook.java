@@ -1,6 +1,6 @@
 package de.Z7534.stonemute.hook;
 
-import de.Z7534.stonemute.config.StonemuteConfig;
+import de.Z7534.stonemute.Stonemute;
 import net.luckperms.api.LuckPerms;
 import net.luckperms.api.LuckPermsProvider;
 import net.luckperms.api.model.user.User;
@@ -10,11 +10,11 @@ import java.util.UUID;
 public final class LuckPermsHook {
 
     private final LuckPerms luckPerms;
-    private final StonemuteConfig settings;
+    private final Stonemute plugin;
 
-    public LuckPermsHook(StonemuteConfig settings) {
+    public LuckPermsHook(Stonemute plugin) {
         this.luckPerms = LuckPermsProvider.get();
-        this.settings = settings;
+        this.plugin = plugin;
     }
 
     /** Thread-sicher: liest nur bereits geladene LuckPerms-Daten, blockiert nie. */
@@ -28,7 +28,7 @@ public final class LuckPermsHook {
         }
         return user.getCachedData()
                 .getPermissionData()
-                .checkPermission(settings.bypassPermission())
+                .checkPermission(plugin.getSettings().bypassPermission())
                 .asBoolean();
     }
 }

@@ -1,14 +1,12 @@
 package de.Z7534.stonemute.hook;
 
 import de.Z7534.stonemute.Stonemute;
-import de.Z7534.stonemute.config.StonemuteConfig;
 import de.Z7534.stonemute.mute.MuteService;
-import de.Z7534.stonemute.util.SmallCapsUtil;
 import de.maxhenkel.voicechat.api.VoicechatConnection;
 import de.maxhenkel.voicechat.api.VoicechatPlugin;
 import de.maxhenkel.voicechat.api.events.EventRegistration;
 import de.maxhenkel.voicechat.api.events.MicrophonePacketEvent;
-import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -17,14 +15,11 @@ import java.util.UUID;
 public final class VoiceChatHook implements VoicechatPlugin {
 
     private final Stonemute plugin;
-    private final StonemuteConfig settings;
     private final MuteService muteService;
     private final LuckPermsHook luckPermsHook;
 
-    public VoiceChatHook(Stonemute plugin, StonemuteConfig settings,
-                         MuteService muteService, LuckPermsHook luckPermsHook) {
+    public VoiceChatHook(Stonemute plugin, MuteService muteService, LuckPermsHook luckPermsHook) {
         this.plugin = plugin;
-        this.settings = settings;
         this.muteService = muteService;
         this.luckPermsHook = luckPermsHook;
     }
@@ -47,7 +42,8 @@ public final class VoiceChatHook implements VoicechatPlugin {
         }
 
         UUID uuid = connection.getPlayer().getUuid();
-        if (!muteService.isMuted(uuid)) {
+        MuteService.MuteInfo muteInfo = muteService.getMuteInfo(uuid);
+        if (muteInfo == null) {
             return;
         }
         if (luckPermsHook != null && luckPermsHook.hasBypass(uuid)) {
@@ -55,17 +51,18 @@ public final class VoiceChatHook implements VoicechatPlugin {
         }
 
         event.cancel();
-        notifyMuted(uuid);
+        notifyMuted(uuid, muteInfo);
     }
 
-    private void notifyMuted(UUID uuid) {
+    private void notifyMuted(UUID uuid, MuteService.MuteInfo muteInfo) {
         if (!muteService.shouldNotify(uuid) || !plugin.isEnabled()) {
             return;
         }
+        Component message = plugin.getSettings().buildMutedComponent(muteInfo);
         Bukkit.getScheduler().runTask(plugin, () -> {
             Player player = Bukkit.getPlayer(uuid);
             if (player != null) {
-                player.sendActionBar(MiniMessage.miniMessage().deserialize(SmallCapsUtil.toSmallCaps(settings.mutedMessage())));
+                player.sendActionBar(message);
             }
         });
     }

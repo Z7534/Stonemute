@@ -20,7 +20,7 @@ import java.util.List;
 
 public final class Stonemute extends JavaPlugin implements CommandExecutor, TabCompleter {
 
-    private StonemuteConfig settings;
+    private volatile StonemuteConfig settings;
     private MuteService muteService;
     private LiteBansHook liteBansHook;
 
@@ -52,7 +52,7 @@ public final class Stonemute extends JavaPlugin implements CommandExecutor, TabC
 
         LuckPermsHook luckPermsHook = null;
         try {
-            luckPermsHook = new LuckPermsHook(settings);
+            luckPermsHook = new LuckPermsHook(this);
         } catch (Throwable e) {
             getLogger().warning("LuckPerms-API nicht verfuegbar oder nicht geladen: " + e.getMessage());
         }
@@ -62,7 +62,7 @@ public final class Stonemute extends JavaPlugin implements CommandExecutor, TabC
         liteBansHook = new LiteBansHook(this, muteService);
         liteBansHook.register();
 
-        voicechatService.registerPlugin(new VoiceChatHook(this, settings, muteService, luckPermsHook));
+        voicechatService.registerPlugin(new VoiceChatHook(this, muteService, luckPermsHook));
 
         getServer().getPluginManager().registerEvents(new PlayerConnectionListener(muteService), this);
 
@@ -87,6 +87,10 @@ public final class Stonemute extends JavaPlugin implements CommandExecutor, TabC
             muteService.shutdown();
         }
         getLogger().info("Stonemute deaktiviert.");
+    }
+
+    public StonemuteConfig getSettings() {
+        return settings;
     }
 
     public void reload() {
